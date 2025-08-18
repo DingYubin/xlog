@@ -4822,13 +4822,13 @@ if __name__ == '__main__':
 
 **User**
 
-全部放入 /Users/dingyubin/resp/CassECommerce_Android/logConfig
+全部放入 /Users/xxx/resp/CassECommerce_Android/logConfig
 
 ---
 
 **Cursor**
 
-我来将所有脚本文件移动到 `/Users/dingyubin/resp/CassECommerce_Android/logConfig` 目录下。
+我来将所有脚本文件移动到 `/Users/xxx/resp/CassECommerce_Android/logConfig` 目录下。
 
 
 ---
@@ -14882,7 +14882,7 @@ extract_zip() {
 
 现在我们可以看到详细信息了：
 - 解压密码：`userLoginId`
-- 解压位置：`/Users/dingyubin/resp/CassECommerce_Android/logConfig/decode/temp_extract_75654`
+- 解压位置：`/Users/xxx/resp/CassECommerce_Android/logConfig/decode/temp_extract_75654`
 
 但是解压失败了。让我手动测试一下解压操作，看看具体的错误信息：
 
