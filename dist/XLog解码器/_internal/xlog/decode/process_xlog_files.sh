@@ -31,20 +31,23 @@ print_error() {
 
 # 显示使用说明
 show_usage() {
-    echo "用法: $0 <zip文件路径> [userLoginId]"
+    echo "用法: $0 <zip文件路径> [userLoginId] [--auto]"
     echo ""
     echo "参数:"
     echo "  zip文件路径   要处理的zip文件路径"
     echo "  userLoginId   用户登录ID（可选，如果不提供则从zip文件名推断）"
+    echo "  --auto        自动模式，跳过交互式密码输入"
     echo ""
     echo "示例:"
     echo "  $0 logs.zip"
     echo "  $0 logs.zip 12345"
+    echo "  $0 logs.zip 12345 --auto"
     echo ""
     echo "注意:"
     echo "  - zip文件密码必须是: userLoginId"
     echo "  - 需要安装unzip和Python 3"
     echo "  - 需要mars_xlog_python3_decoder.py在同一目录下"
+    echo "  - 使用--auto参数时，如果自动解压失败会直接退出"
 }
 
 # 检查依赖
@@ -144,9 +147,23 @@ extract_zip() {
             fi
         fi
         
-        # 检查是否在GUI模式下运行
+        # 检查是否在自动模式下运行
         if [ "$GUI_MODE" = "1" ]; then
-            print_warning "GUI模式下跳过交互式密码输入" >&2
+            print_warning "自动模式下跳过交互式密码输入，尝试使用常见密码格式" >&2
+            
+            # 尝试一些常见的密码格式
+            local common_passwords=("123456" "password" "admin" "root" "123123" "000000")
+            for common_pwd in "${common_passwords[@]}"; do
+                print_info "尝试常见密码: $common_pwd" >&2
+                if 7z x "$zip_file" -o"$extract_dir" -p"$common_pwd" -y > /dev/null 2>&1; then
+                    print_success "7z用常见密码解压成功: $common_pwd" >&2
+                    password_type="common:$common_pwd"
+                    echo "$password_type"
+                    return 0
+                fi
+            done
+            
+            print_error "自动模式下所有密码尝试均失败，请手动运行脚本或设置XLOG_PASSWORD环境变量" >&2
             return 1
         fi
         
@@ -218,9 +235,23 @@ extract_zip() {
         fi
     fi
     
-    # 检查是否在GUI模式下运行
+    # 检查是否在自动模式下运行
     if [ "$GUI_MODE" = "1" ]; then
-        print_warning "GUI模式下跳过交互式密码输入" >&2
+        print_warning "自动模式下跳过交互式密码输入，尝试使用常见密码格式" >&2
+        
+        # 尝试一些常见的密码格式
+        local common_passwords=("123456" "password" "admin" "root" "123123" "000000")
+        for common_pwd in "${common_passwords[@]}"; do
+            print_info "尝试常见密码: $common_pwd" >&2
+            if unzip -P "$common_pwd" "$zip_file" -d "$extract_dir" > /dev/null 2>&1; then
+                print_success "unzip用常见密码解压成功: $common_pwd" >&2
+                password_type="common:$common_pwd"
+                echo "$password_type"
+                return 0
+            fi
+        done
+        
+        print_error "自动模式下所有密码尝试均失败，请手动运行脚本或设置XLOG_PASSWORD环境变量" >&2
         return 1
     fi
     
@@ -263,9 +294,12 @@ find_xlog_files() {
     print_info "查找xlog文件..."
     
     # 递归查找所有.xlog文件
-    while IFS= read -r -d '' file; do
-        xlog_files+=("$file")
-    done < <(find "$search_dir" -name "*.xlog" -type f -print0)
+    # 使用更兼容的方法来查找xlog文件
+    while IFS= read -r file; do
+        if [[ -n "$file" ]]; then
+            xlog_files+=("$file")
+        fi
+    done < <(find "$search_dir" -name "*.xlog" -type f)
     
     if [ ${#xlog_files[@]} -eq 0 ]; then
         print_warning "未找到任何xlog文件"
@@ -308,6 +342,25 @@ main() {
     
     local zip_file="$1"
     local user_id="$2"
+    local auto_mode="0"
+    
+    # 检查是否有--auto参数
+    if [ "$1" = "--auto" ] || [ "$2" = "--auto" ] || [ "$3" = "--auto" ]; then
+        auto_mode="1"
+        print_info "启用自动模式，跳过交互式密码输入"
+    fi
+    
+    # 过滤掉--auto参数
+    local args=()
+    for arg in "$@"; do
+        if [ "$arg" != "--auto" ]; then
+            args+=("$arg")
+        fi
+    done
+    
+    # 重新赋值参数
+    zip_file="${args[0]}"
+    user_id="${args[1]}"
     
     # 检查zip文件是否存在
     if [ ! -f "$zip_file" ]; then
@@ -334,7 +387,8 @@ main() {
     
     # 执行解压，密码类型输出到临时文件，其他信息直接显示
     # 注意：手动输入密码的提示会直接输出到终端
-    extract_zip "$zip_file" "$user_id" "$temp_dir" > "$temp_password_file"
+    # 传递自动模式标志
+    GUI_MODE="$auto_mode" extract_zip "$zip_file" "$user_id" "$temp_dir" > "$temp_password_file"
     
     # 读取密码类型
     local password_type
@@ -356,6 +410,9 @@ main() {
     elif [[ "$password_type" == manual:* ]]; then
         final_dir_name="${password_type#manual:}"
         print_info "使用手动密码解压，文件将保存到: $zip_dir/$final_dir_name"
+    elif [[ "$password_type" == common:* ]]; then
+        final_dir_name="$user_id"
+        print_info "使用常见密码解压，文件将保存到: $zip_dir/$final_dir_name"
     else
         final_dir_name="$user_id"
         print_info "默认使用userId作为目录: $zip_dir/$final_dir_name"
