@@ -303,11 +303,12 @@ class XLogDecoderApp:
             self.file_path_var.set(file_path)
             # 尝试从文件名提取用户ID
             filename = Path(file_path).stem
-            if not self.user_id_var.get():
-                import re
-                match = re.search(r'([0-9a-f]{24})', filename)
-                if match:
-                    self.user_id_var.set(match.group(1))
+            import re
+            match = re.search(r'([0-9a-f]{24})', filename)
+            if match:
+                self.user_id_var.set(match.group(1))
+            else:
+                self.user_id_var.set("")
             self.log_message(f"✅ 已拖入文件: {Path(file_path).name}")
             self.update_status("文件已选择，可以开始解码")
         else:
@@ -351,11 +352,12 @@ class XLogDecoderApp:
                     self.file_path_var.set(clipboard_content)
                     # 尝试从文件名提取用户ID
                     filename = Path(clipboard_content).stem
-                    if not self.user_id_var.get():
-                        import re
-                        match = re.search(r'([0-9a-f]{24})', filename)
-                        if match:
-                            self.user_id_var.set(match.group(1))
+                    import re
+                    match = re.search(r'([0-9a-f]{24})', filename)
+                    if match:
+                        self.user_id_var.set(match.group(1))
+                    else:
+                        self.user_id_var.set("")
                     self.log_message(f"已粘贴文件: {Path(clipboard_content).name}")
                     self.update_status("文件已选择，可以开始解码")
                     return 'break'
@@ -381,13 +383,18 @@ class XLogDecoderApp:
             self.file_path_var.set(file_path)
             # 尝试从文件名提取用户ID
             filename = Path(file_path).stem
-            if not self.user_id_var.get():
-                # 简单的用户ID提取逻辑
-                import re
-                match = re.search(r'([0-9a-f]{24})', filename)
-                if match:
-                    self.user_id_var.set(match.group(1))
-                    
+            import re
+            match = re.search(r'([0-9a-f]{24})', filename)
+            if match:
+                self.user_id_var.set(match.group(1))
+            else:
+                self.user_id_var.set("")
+            self.log_message(f"✅ 已拖入文件: {Path(file_path).name}")
+            self.update_status("文件已选择，可以开始解码")
+        else:
+            messagebox.showwarning("文件类型错误", "请拖入 ZIP 格式的文件")
+            self.update_status("请选择 ZIP 文件")
+            
     def log_message(self, message):
         """在日志区域添加消息"""
         self.log_text.insert(tk.END, message + "\n")
