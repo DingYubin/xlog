@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">五步闭环法则（演讲版深色主题）</title>
+  <desc id="desc">快想→快写→快改→快验→快复用 的循环流程图，深色背景，彩色描边与箭头，适合投影演示。</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#0e1833"/>
+    </linearGradient>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a8b2d1" />
+    </marker>
+    <style>
+      .node{ rx:16; ry:16; fill-opacity:.16; stroke-width:3; }
+      .label{ font: 600 17px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Noto Sans CJK SC, Helvetica, Arial; fill:#e6edf7; letter-spacing:.2px }
+      .title{ font: 700 20px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Noto Sans CJK SC, Helvetica, Arial; fill:#ffffff }
+      .sub{ font: 400 13px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Noto Sans CJK SC, Helvetica, Arial; fill:#c7d1ea }
+      .hint{ font: 400 11px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, Noto Sans CJK SC, Helvetica, Arial; fill:#9fb0da }
+      .flow{ stroke:#a8b2d1; stroke-width:2.4; fill:none; marker-end:url(#arrowDark) }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="320" fill="url(#bgGrad)"/>
+
+  <text class="title" x="600" y="32" text-anchor="middle">五步闭环法则 · 深色演讲版</text>
+  <text class="sub" x="600" y="52" text-anchor="middle">从简单到复杂 · 从概念到实践 · 闭环驱动复利</text>
+
+  <!-- Nodes -->
+  <g transform="translate(40,85)">
+    <rect class="node" x="0" y="0" width="190" height="80" stroke="#1976d2" fill="#1976d2"/>
+    <text class="label" x="95" y="32" text-anchor="middle">1. 快想 · 🎯</text>
+    <text class="hint" x="95" y="52" text-anchor="middle">目标拆分 · 验收前置</text>
+  </g>
+
+  <g transform="translate(250,85)">
+    <rect class="node" x="0" y="0" width="190" height="80" stroke="#7b1fa2" fill="#7b1fa2"/>
+    <text class="label" x="95" y="32" text-anchor="middle">2. 快写 · ⚡</text>
+    <text class="hint" x="95" y="52" text-anchor="middle">脚本优先 · 先出MVP</text>
+  </g>
+
+  <g transform="translate(460,85)">
+    <rect class="node" x="0" y="0" width="190" height="80" stroke="#ef6c00" fill="#ef6c00"/>
+    <text class="label" x="95" y="32" text-anchor="middle">3. 快改 · 🔧</text>
+    <text class="hint" x="95" y="52" text-anchor="middle">最小改动 · 带日志</text>
+  </g>
+
+  <g transform="translate(670,85)">
+    <rect class="node" x="0" y="0" width="190" height="80" stroke="#388e3c" fill="#388e3c"/>
+    <text class="label" x="95" y="32" text-anchor="middle">4. 快验 · ✅</text>
+    <text class="hint" x="95" y="52" text-anchor="middle">本地运行 · 对比差异</text>
+  </g>
+
+  <g transform="translate(880,85)">
+    <rect class="node" x="0" y="0" width="190" height="80" stroke="#c2185b" fill="#c2185b"/>
+    <text class="label" x="95" y="32" text-anchor="middle">5. 快复用 · 📚</text>
+    <text class="hint" x="95" y="52" text-anchor="middle">模板清单 · 片段沉淀</text>
+  </g>
+
+  <!-- Flows -->
+  <path class="flow" d="M 230 125 L 250 125"/>
+  <path class="flow" d="M 440 125 L 460 125"/>
+  <path class="flow" d="M 650 125 L 670 125"/>
+  <path class="flow" d="M 860 125 L 880 125"/>
+  <path class="flow" d="M 975 165 C 975 240, 240 240, 240 165"/>
+
+  <!-- Footer note -->
+  <text class="hint" x="600" y="280" text-anchor="middle">闭环推进：想→写→改→验→复用→想 · 持续复利</text>
+</svg>

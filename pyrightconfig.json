@@ -1,0 +1,26 @@
+{
+  "include": [
+    "xlog_decoder_app.py",
+    "setup.py",
+    "setup_standalone.py",
+    "xlog/"
+  ],
+  "exclude": [
+    "build/",
+    "dist/",
+    "venv/",
+    "dmg_temp/",
+    "**/__pycache__",
+    "**/*.pyc",
+    "**/.DS_Store",
+    "*.dmg",
+    "*.spec",
+    "*.log",
+    "*.svg",
+    "*.icns",
+    "*.md",
+    "*.sh"
+  ],
+  "verboseOutput": false,
+  "typeCheckingMode": "basic"
+}

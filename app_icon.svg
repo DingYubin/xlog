@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆形 -->
+  <circle cx="256" cy="256" r="240" fill="#4A90E2" stroke="#2E5C8A" stroke-width="8"/>
+  
+  <!-- 文档图标背景 -->
+  <rect x="140" y="120" width="232" height="272" rx="16" ry="16" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+  
+  <!-- 文档折角 -->
+  <path d="M340 120 L340 152 L372 152 Z" fill="#E0E0E0"/>
+  
+  <!-- ZIP 文件图标元素 -->
+  <rect x="160" y="160" width="192" height="20" fill="#4A90E2" rx="4"/>
+  <rect x="160" y="200" width="150" height="16" fill="#7BB3F0" rx="3"/>
+  <rect x="160" y="230" width="180" height="16" fill="#7BB3F0" rx="3"/>
+  <rect x="160" y="260" width="120" height="16" fill="#7BB3F0" rx="3"/>
+  
+  <!-- 解码符号 (齿轮) -->
+  <g transform="translate(256, 320)">
+    <circle r="30" fill="#FF6B35" stroke="#D4541A" stroke-width="3"/>
+    <circle r="15" fill="#FFFFFF"/>
+    <!-- 齿轮齿 -->
+    <rect x="-3" y="-35" width="6" height="10" fill="#FF6B35"/>
+    <rect x="-3" y="25" width="6" height="10" fill="#FF6B35"/>
+    <rect x="25" y="-3" width="10" height="6" fill="#FF6B35"/>
+    <rect x="-35" y="-3" width="10" height="6" fill="#FF6B35"/>
+    <rect x="18" y="-18" width="8" height="6" fill="#FF6B35" transform="rotate(45)"/>
+    <rect x="18" y="12" width="8" height="6" fill="#FF6B35" transform="rotate(45)"/>
+    <rect x="-26" y="-18" width="8" height="6" fill="#FF6B35" transform="rotate(-45)"/>
+    <rect x="-26" y="12" width="8" height="6" fill="#FF6B35" transform="rotate(-45)"/>
+  </g>
+  
+  <!-- XLog 文字 -->
+  <text x="256" y="450" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#FFFFFF">XLog</text>
+  <text x="256" y="480" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#E0E0E0">解码器</text>
+</svg>
